@@ -1,0 +1,17 @@
+{
+    "name": null,
+    "input_variables": [
+        "input_language",
+        "output_language",
+        "text"
+    ],
+    "optional_variables": [],
+    "output_parser": null,
+    "partial_variables": {},
+    "metadata": null,
+    "tags": null,
+    "template": "\n    You are a helpful assistant that translates {input_language} to {output_language}.    \n    Translate the following text: {text}\n    ",
+    "template_format": "f-string",
+    "validate_template": false,
+    "_type": "prompt"
+}
