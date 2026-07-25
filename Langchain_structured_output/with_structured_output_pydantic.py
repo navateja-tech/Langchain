@@ -6,65 +6,18 @@ from dotenv import load_dotenv
 load_dotenv()
 
 model = ChatOpenAI()
-review_json = {
-  "title": "Review",
-  "type": "object",
-  "properties": {
-    "keythemes": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Write key themes of the product from the review"
-    },
-    "summary": {
-      "type": "string",
-      "description": "write summary of the product from the review"
-    },
-    "sentiment": {
-      "type": "string",
-      "enum": [
-        "positive",
-        "negative"
-      ],
-      "description": "Return sentiment of the user from the review"
-    },
-    "pros": {
-      "type": [
-        "array",
-        "null"
-      ],
-      "items": {
-        "type": "string"
-      },
-      "description": "Specify the pros of the product"
-    },
-    "cons": {
-      "type": [
-        "array",
-        "null"
-      ],
-      "items": {
-        "type": "string"
-      },
-      "description": "Specify the cons of the product"
-    },
-    "name": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Specify the name of the Reviewer"
-    }
-  },
-  "required": [
-    "keythemes",
-    "summary",
-    "sentiment"
-  ]
-}
 
-structured_model = model.with_structured_output(review_json)
+class Review(BaseModel):
+
+    keythemes: list[str] = Field(description= "Write key themes of the product from the review")
+
+    summary: str = Field(description="write summary of the product from the review")
+    sentiment: Literal["positive","negative"] = Field(description= "Return sentiment of the user from the review ")
+    pros: Optional[list[str]] = Field(default=None,description= "Specify the pros of the product ")
+    cons: Optional[list[str]] = Field(default=None,description =  "Specify the cons of the product ")
+    name: Optional[str] = Field(default=None,description="Specify the name of the Reviewer")
+
+structured_model = model.with_structured_output(Review)
 
 
 result = structured_model.invoke(""" ⭐⭐⭐⭐☆ (4/5)
